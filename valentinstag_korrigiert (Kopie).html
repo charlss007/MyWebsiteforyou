@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für dich ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px;
+    padding: 40px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+}
+
+/* TEXT */
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* GALERIE */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.blurBild {
+    width: 180px;
+    border-radius: 10px;
+    filter: blur(10px);
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.blurBild.offen {
+    filter: blur(0px);
+}
+
+/* HERZEN */
+.heart {
+    position: fixed;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatUp 1.5s ease-out forwards;
+    z-index: 9999;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0) scale(1); opacity: 1;}
+    100% {transform: translateY(-120px) scale(1.5); opacity: 0;}
+}
+
+/* MUSIK BUTTON */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #6d24d4;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    z-index: 10000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIK -->
+<audio id="musik" loop>
+    <source src="СЛАДКО-_Slowed-Reverb_mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔘 MUSIK BUTTON -->
+<button class="music-btn" onclick="toggleMusic()">🎵 Musik</button>
+
+<div class="container">
+
+<h1>❤️ Für dich ❤️</h1>
+<p class="subtitle">Ich liebe dich 💜</p>
+
+<!-- 💜 BILDER -->
+<div class="gallery">
+    <img src="NicouCharlie.png" class="blurBild" onclick="oeffnen(this, event)">
+    <img src="NicouCharlie01.png" class="blurBild" onclick="oeffnen(this, event)">
+    <img src="NicouCharlie02.png" class="blurBild" onclick="oeffnen(this, event)">
+    <img src="NicouCharlie03.png" class="blurBild" onclick="oeffnen(this, event)">
+</div>
+
+</div>
+
+<script>
+
+let musik = document.getElementById("musik");
+let spielt = false;
+let gestartet = false;
+
+/* 🎵 Play/Pause Button */
+function toggleMusic() {
+    if (spielt) {
+        musik.pause();
+        spielt = false;
+    } else {
+        musik.play();
+        spielt = true;
+    }
+}
+
+/* 🎵 Autostart beim ersten Klick */
+document.addEventListener("click", function () {
+    if (!gestartet) {
+        musik.play();
+        spielt = true;
+        gestartet = true;
+    }
+});
+
+/* 💜 Bilder + Herzen */
+function oeffnen(bild, event) {
+    bild.classList.add("offen");
+    createHearts(event);
+}
+
+/* 💕 Herz Animation */
+function createHearts(event) {
+    for (let i = 0; i < 8; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💕";
+
+        heart.style.left = (event.clientX + (Math.random()*40 - 20)) + "px";
+        heart.style.top = (event.clientY + (Math.random()*40 - 20)) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 1500);
+    }
+}
+
+</script>
+
+</body>
+</html>
